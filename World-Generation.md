@@ -10,5 +10,7 @@ The one function any world generation script MUST provide is **GenerateBlock**, 
 * [sine.lua (a basic sine-wave world to show off the default lua math library)](https://github.com/OfficialPixelBrush/BetrockServer/blob/main/src/scripts/terrain/sine.lua)
 * [superflat.lua (based on minecrafts superflat worlds, 1 bedrock, 2 dirt, 1 grass)](https://github.com/OfficialPixelBrush/BetrockServer/blob/main/src/scripts/terrain/superflat.lua)
 * [worley.lua (self-written worley-noise based generator)](https://github.com/OfficialPixelBrush/BetrockServer/blob/main/src/scripts/terrain/worley.lua)
+* [mica.lua (based on worley.lua)](https://github.com/OfficialPixelBrush/BetrockServer/blob/main/src/scripts/terrain/mica.lua)
+* [cliffs.lua (based on worley.lua)](https://github.com/OfficialPixelBrush/BetrockServer/blob/main/src/scripts/terrain/cliffs.lua)
 
 No matter what, a world must have a layer of bedrock somewhere, preferably at y=0, otherwise the player will spawn at the top of the world.

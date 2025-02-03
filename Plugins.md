@@ -1,1 +1,1 @@
-Plugins currently do not really exist but area goal for a future version of BetrockServer.
+Plugins currently do not really exist but are a goal for a future version of BetrockServer.
