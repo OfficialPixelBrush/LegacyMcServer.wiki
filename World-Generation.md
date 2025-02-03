@@ -8,7 +8,7 @@ The one function any world generation script MUST provide is **GenerateBlock**, 
 * [mica.lua (based on worley.lua)](https://github.com/OfficialPixelBrush/BetrockServer/blob/main/src/scripts/terrain/mica.lua)
 * [cliffs.lua (based on worley.lua)](https://github.com/OfficialPixelBrush/BetrockServer/blob/main/src/scripts/terrain/cliffs.lua)
 
-No matter what, a world must have a layer of bedrock somewhere, preferably at y=0, otherwise the player will spawn at the top of the world.
+By default, a player will spawn over the highest sky-visible block above (0,0,0).
 # Functions
 BetrockServer exposes the following functions to use with World Generation.
 
