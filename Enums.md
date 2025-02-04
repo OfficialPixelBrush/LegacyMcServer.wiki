@@ -104,7 +104,7 @@ The best example of this is with the material blocks and items. Instead of `BLOC
 | 92  | BLOCK_CAKE                                                         |
 | 93  | BLOCK_REDSTONE_REPEATER_OFF                                        |
 | 94  | BLOCK_REDSTONE_REPEATER_ON                                         |
-| 95  | (Not used in Beta 1.7.3. Became Stained Glass after Release 1.7.2) |
+| 95  | (Became Stained Glass after Release 1.7.2) |
 | 96  | BLOCK_TRAPDOOR                                                     |
 # ITEM
 
@@ -218,4 +218,5 @@ The best example of this is with the material blocks and items. Instead of `BLOC
 | 360 | ITEM_MAX                  |
 
 ITEM_MINIMUM is the minimum valid Item ID -1.
+
 ITEM_MAX is the maximum valid Item ID +1.
