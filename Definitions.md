@@ -16,11 +16,6 @@ The server-side entity that has things such as
 
 The player is the object that is interacting with the world the server holds.
 
-# Item
-An item is a object with the following properties
-- A signed 16-Bit Item ID, starting with an Id **within** the constraints set by the [Enums](https://github.com/OfficialPixelBrush/BetrockServer/wiki/Enums#item) ITEM_MINIMUM and ITEM_MAX (256-359)
-- A signed 16-Bit damage value
-
 # Block
 A block is a object with the following properties
 - An 8-Bit Block ID, starting with an Id **including** the constraints set by the [Enums](https://github.com/OfficialPixelBrush/BetrockServer/wiki/Enums#block) BLOCK_AIR and BLOCK_TRAPDOOR(0-96)
@@ -28,3 +23,7 @@ A block is a object with the following properties
 - A 4-Bit block light level
 - A 4-Bit sky light level
 
+# Item
+An item is a object with the following properties
+- A signed 16-Bit Item ID, starting with an Id **within** the constraints set by the [Enums](https://github.com/OfficialPixelBrush/BetrockServer/wiki/Enums#item) ITEM_MINIMUM and ITEM_MAX (256-359)
+- A signed 16-Bit damage value
