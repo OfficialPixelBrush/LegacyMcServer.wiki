@@ -216,4 +216,6 @@ The best example of this is with the material blocks and items. Instead of `BLOC
 | 358 | ITEM_MAP                  |
 | 359 | ITEM_SHEARS               |
 | 360 | ITEM_MAX                  |
-ITEM_MAX is the maximum valid Item ID.
+
+ITEM_MINIMUM is the minimum valid Item ID -1.
+ITEM_MAX is the maximum valid Item ID +1.
