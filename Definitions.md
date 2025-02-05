@@ -27,3 +27,12 @@ A block is a object with the following properties
 An item is a object with the following properties
 - A signed 16-Bit Item ID, starting with an Id **within** the constraints set by the [Enums](https://github.com/OfficialPixelBrush/BetrockServer/wiki/Enums#item) ITEM_MINIMUM and ITEM_MAX (256-359)
 - A signed 16-Bit damage value
+
+# Chunk
+A 16x128x16 area of Blocks, totaling up to 32768. To iterate over a chunks' blocks, the following Pseudo code can be used.
+```python
+for x in range(CHUNK_WIDTH):
+    for z in range(CHUNK_WIDTH):
+        for y in range(CHUNK_HEIGHT):
+            (x,y,z coordinate inside the chunk)
+```
