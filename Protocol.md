@@ -9,5 +9,5 @@ This packet is sent, even if the relevant entity has not moved at all.
 
 Example:
 `1f 00 00 06 05 00 00 00`
-- EntityID
+- EntityID (integer)
 - Relative movement as byte-packed x,y,z
