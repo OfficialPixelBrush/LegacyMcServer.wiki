@@ -66,3 +66,11 @@ allow-flight=false
 - PreChunks are batched.
 - The sent server time does not appear to change frequently, and is sent quite often.
 - The server and client seem to roughly communicate on a per-tick timescale of one packet every 1/20th of a second.
+
+# Sending Chunk Data
+## Observations
+- Chunks can apparently be split if their bounds are too large. (e.g. a chunks compressed size is listed as 3080, but the remaining size of the packet is not enough to hold all this data, so it's simply resumed at the start of the next packet.)
+
+**Example**
+
+![image](https://github.com/user-attachments/assets/20dda8a6-d3a9-47e1-aed8-81fc2a84f8da)
