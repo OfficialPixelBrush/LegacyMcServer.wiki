@@ -2,6 +2,8 @@ This page will cover how a Notchian Client and Server act when facing certain sc
 
 In these following explanations, or at least where more convenient, the Server will be referred to as **S**, while the Client will be referred to as **C**.
 
+To make reading the raw packets a bit easier, I used a self-written utility called [BetaPacketPlainTextifier](https://github.com/OfficialPixelBrush/BetaPacketPlainTextifier).
+
 # Joining a Server
 Upon joining a Server, the Client and Server talk quite a bit until you see anything.
 
