@@ -61,6 +61,8 @@ allow-flight=false
 
 ## Observations
 - S does not optimally pack data (The health could be sent alongside all other data at the very start.)
-- S only sends one chunk per Packet.
+- ~~S only sends one chunk per Packet.~~
+	- Upon further investigation the Server does occasionally send multiple chunks.
 - PreChunks are batched.
 - The sent server time does not appear to change frequently, and is sent quite often.
+- The server and client seem to roughly communicate on a per-tick timescale of one packet every 1/20th of a second.
