@@ -99,8 +99,10 @@ Using Wireshark captured two players on a small Server just spamming crouch. I t
 ## Observations
 The Server sends an EntityMetadata Packet. I thought those were only for mobs or similar. Turns out that this packet is also for transmitting the current status of players.
 
-Additionally, it turns out the sent Byte acts as a Bitmask, as per this (incomplete) table.
+Additionally, it turns out the sent Byte acts as a Bitmask, as per this table.
 | Bit | Responsibility |
 | --- | -------------- |
 | 0   | Crouching      |
 | 1   | On Fire        |
+| 2   | Sitting        |
+All Bits after the first 3 seem to not be used for anything.
