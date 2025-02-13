@@ -74,3 +74,33 @@ allow-flight=false
 **Example**
 
 ![image](https://github.com/user-attachments/assets/20dda8a6-d3a9-47e1-aed8-81fc2a84f8da)
+
+# Crouching
+## Initial assumptions
+Going off of the wiki.vg article, crouching seems relatively straightforward. One'd assume that when an EntityAction tells the Server that the player is crouching, and then... well. There are a few trains of thought to follow along here. Lets go through each of them as I did too.
+## Assumption #1: Send back an EntityAction
+Since EntityAction already comes with the entity it's relevant for, surely forwarding it to the other clients is the answer here. Right? Nope. Turns out the Client can't handle EntityAction packets and disconnects if it receives one.
+
+## Assumption #2: Send an Animation Packet
+The next obvious choice. The wiki.vg page seems to explicitly mention animations 104 and 105 for crouching and uncrouching respectively. However, unfortunately, the client seems to not do anything with these values.
+
+## Enough guessing, lets dig in
+Using Wireshark captured two players on a small Server just spamming crouch. I then decoded the resulting file in [BetaPacketPlainTextifier](https://github.com/OfficialPixelBrush/BetaPacketPlainTextifier). After some digging, I discovered the following.
+| Sender | Packet                | Data                                                                                       |
+| ------ | --------------------- | ------------------------------------------------------------------------------------------ |
+| -      | -                     | **Start of Packet #282** [Size: 40]                                                        |
+| 43872  | EntityAction (0x13)   | EID=6; Action=2;                                                                           |
+| 43872  | PlayerPosition (0x0B) | x=13.305773629900703; y=72.0; stance=73.58800000324845; z=-14.062330071969075; OnGround=1; |
+| -      | -                     | **Start of Packet #283** [Size: 2]                                                         |
+| 43888  | Player (0x0A)         | OnGround=1;                                                                                |
+| -      | -                     | **Start of Packet #285** [Size: 8]                                                         |
+| SERVER | EntityMetadata (0x28) | EID=6; Byte=2;                                                                             |
+
+## Observations
+The Server sends an EntityMetadata Packet. I thought those were only for mobs or similar. Turns out that this packet is also for transmitting the current status of players.
+
+Additionally, it turns out the sent Byte acts as a Bitmask, as per this (incomplete) table.
+| Bit | Responsibility |
+| --- | -------------- |
+| 0   | Crouching      |
+| 1   | On Fire        |
