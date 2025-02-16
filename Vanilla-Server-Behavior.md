@@ -156,3 +156,53 @@ Additionally, it turns out the sent Byte acts as a Bitmask, as per this table.
 | 1   | On Fire        |
 | 2   | Sitting        |
 All Bits after the first 3 seem to not be used for anything.
+
+# Block placing
+## Block placement
+
+| -     | -                           | **Start of Packet #1585** [Size: 56]                                                      |
+| ----- | --------------------------- | ----------------------------------------------------------------------------------------- |
+| 40490 | PlayerBlockPlacement (0x0F) | x=16; y=70; z=-12; Face=1; Item=17; Amount=0; Damage=0;                                   |
+| 40490 | Animation (0x12)            | EID=6; Animation=1;                                                                       |
+| 40490 | PlayerPosition (0x0B)       | x=18.745112223895344; y=71.0; stance=72.62000000476837; z=-10.66191756751705; OnGround=1; |
+## Server sends that change to the clients
+
+| -      | -                         | **Start of Packet #1592** [Size: 41]                 | Comment                                                                                       |
+| ------ | ------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| SERVER | SetSlot (0x67)            | Window=0; Slot=36; [36] Item=17; Amount=1; Damage=0; |                                                                                               |
+| SERVER | BlockChange (0x35)        | x=16; y=70; z=-12; Type=2; Meta=0;                   | First the block that was aimed at is changed, even if this isn't the affected block position. |
+| SERVER | EntityRelativeMove (0x1F) | EID=7; dX=0; dY=0; dZ=0;                             |                                                                                               |
+| SERVER | BlockChange (0x35)        | x=16; y=71; z=-12; Type=0; Meta=0;                   | Only after does the server send the newly added block.                                        |
+I recall placing an oak log, weird that it registered that as me placing air-?
+
+# Block breaking
+## Sent by the client
+
+|-|-|**Start of Packet #1915** [Size: 52]|
+|-|-|-|
+| 40490 | Animation (0x12) | EID=6; Animation=1; |
+| 40490 | PlayerDigging (0x0E) | Status=0; x=19; y=70; z=-11; Face=1; |
+| 40490 | PlayerPosition (0x0B) | x=20.800070133500345; y=71.76636799395752; stance=73.38636799872589; z=-10.266211668424422; OnGround=0; |
+
+## Sent to the block breaker
+
+| -      | -                         | **Start of Packet #1917** [Size: 60]                                                    |
+| ------ | ------------------------- | --------------------------------------------------------------------------------------- |
+| SERVER | IncrementStatistic (0xC8) | Statistic=16908559; Amount=1;                                                           |
+| SERVER | BlockChange (0x35)        | x=20; y=71; z=-11; Type=0; Meta=0;                                                      |
+| SERVER | IncrementStatistic (0xC8) | Statistic=16777233; Amount=1;                                                           |
+| SERVER | PickupSpawn (0x15)        | EID=8; Item=17; Amount=1; Damage=0; x=648; y=2278; z=-337; Yaw=254; Pitch=25; Roll=249; |
+| SERVER | EntityVelocity (0x1C)     | EID=8; x Velocity=-159; y Velocity=1600; z Velocity=-478;                               |
+
+## Sent to other clients
+
+|-|-|**Start of Packet #1918** [Size: 74]|
+|-|-|-|
+| SERVER | Soundeffect (0x3D) | Sound=2001; x=20; y=71; z=-11; Data=17; |
+| SERVER | BlockChange (0x35) | x=20; y=71; z=-11; Type=0; Meta=0; |
+| SERVER | PickupSpawn (0x15) | EID=8; Item=17; Amount=1; Damage=0; x=648; y=2278; z=-337; Yaw=254; Pitch=25; Roll=249; |
+| SERVER | EntityVelocity (0x1C) | EID=8; x Velocity=-159; y Velocity=1600; z Velocity=-478; |
+| SERVER | EntityRelativeMove (0x1F) | EID=6; dX=0; dY=253; dZ=0; |
+
+## Observations
+It appears that the pickup spawn is also done in "Entity Space", as dividing it by 32 (or bit shifting right by 5), gives us the position (20.25, 71.1875, -10.53125) which is very close to the broken block (20,71,-11).
