@@ -67,14 +67,6 @@ allow-flight=false
 - The sent server time does not appear to change frequently, and is sent quite often.
 - The server and client seem to roughly communicate on a per-tick timescale of one packet every 1/20th of a second.
 
-# Sending Chunk Data
-## Observations
-- Chunks can apparently be split if their bounds are too large. (e.g. a chunks compressed size is listed as 3080, but the remaining size of the packet is not enough to hold all this data, so it's simply resumed at the start of the next packet.)
-
-**Example**
-
-![image](https://github.com/user-attachments/assets/20dda8a6-d3a9-47e1-aed8-81fc2a84f8da)
-
 # A new player joins
 After all the login stuff that's well documented by various sources. What does a new player joining the game look like to other clients?
 
@@ -124,6 +116,14 @@ It appears that PreChunks are sent all at once, unlike chunks, which are sent on
 | SERVER | PreChunk (0x32) | x=4; z=0; Mode=1; |
 | SERVER | PreChunk (0x32) | x=4; z=1; Mode=1; |
 | SERVER | PreChunk (0x32) | x=4; z=2; Mode=1; |
+
+# Sending Chunk Data
+## Observations
+- Chunks can apparently be split if their bounds are too large. (e.g. a chunks compressed size is listed as 3080, but the remaining size of the packet is not enough to hold all this data, so it's simply resumed at the start of the next packet.)
+
+**Example**
+
+![image](https://github.com/user-attachments/assets/20dda8a6-d3a9-47e1-aed8-81fc2a84f8da)
 
 # Crouching
 ## Initial assumptions
