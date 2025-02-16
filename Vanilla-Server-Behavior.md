@@ -75,6 +75,56 @@ allow-flight=false
 
 ![image](https://github.com/user-attachments/assets/20dda8a6-d3a9-47e1-aed8-81fc2a84f8da)
 
+# A new player joins
+After all the login stuff that's well documented by various sources. What does a new player joining the game look like to other clients?
+
+## An existing player is sent to the new Client
+|-|-|**Start of Packet #170** [Size: 783]|
+|---|---|---|
+| SERVER | LoginRequest (0x01) | EID=7; Unknown=""; Seed=4700869286537174060; Dimension=0; |
+| SERVER | SpawnPosition (0x06) | x=0; y=64; z=0; |
+| SERVER | TimeUpdate (0x04) | Time=240402; |
+| SERVER | NamedEntitySpawn (0x14) | EID=6; Username="PixelBrushArt"; x=656; y=2272; z=-290; Yaw=79; Pitch=16; Held Item=17; |
+| SERVER | EntityEquipment (0x05) | EID=6; Slot=0; Item=17; Damage=0; |
+| SERVER | EntityEquipment (0x05) | EID=6; Slot=1; Item=-1; Damage=0; |
+| SERVER | EntityEquipment (0x05) | EID=6; Slot=2; Item=-1; Damage=0; |
+| SERVER | EntityEquipment (0x05) | EID=6; Slot=3; Item=-1; Damage=0; |
+| SERVER | EntityEquipment (0x05) | EID=6; Slot=4; Item=-1; Damage=0; |
+
+It's interesting that the held item is sent twice, despite already being sent with NamedEntitySpawn.
+
+## A new client shows up on the existing client
+| -      | -                       | **Start of Packet #174** [Size: 4856]                                                                   |
+| ------ | ----------------------- | ------------------------------------------------------------------------------------------------------- |
+| SERVER | ChatMessage (0x03)      | Message="§eCamera joined the game.";                                                                    |
+| SERVER | Chunk (0x33)            | x=-16; y=0; x=-64; sizeX=15; sizeY=127; sizeZ=15; Compressed Size=2216; Compressed Data=(Not included); |
+| SERVER | NamedEntitySpawn (0x14) | EID=7; Username="Camera"; x=272; y=2355; z=272; Yaw=0; Pitch=0; Held Item=0;                            |
+| SERVER | Chunk (0x33)            | x=0; y=0; x=-64; sizeX=15; sizeY=127; sizeZ=15; Compressed Size=2461; Compressed Data=(Not included);   |
+| SERVER | EntityEquipment (0x05)  | EID=7; Slot=0; Item=-1; Damage=0;                                                                       |
+| SERVER | EntityEquipment (0x05)  | EID=7; Slot=1; Item=-1; Damage=0;                                                                       |
+| SERVER | EntityEquipment (0x05)  | EID=7; Slot=2; Item=-1; Damage=0;                                                                       |
+| SERVER | EntityEquipment (0x05)  | EID=7; Slot=3; Item=-1; Damage=0;                                                                       |
+| SERVER | EntityEquipment (0x05)  | EID=7; Slot=4; Item=-1; Damage=0;                                                                       |
+
+# Chunk sending behavior
+It appears that PreChunks are sent all at once, unlike chunks, which are sent one at a time every once in a while.
+|-|-|**Start of Packet #821** [Size: 148]|
+|-|-|-|
+| SERVER | PreChunk (0x32) | x=-3; z=-4; Mode=0; |
+| SERVER | PreChunk (0x32) | x=-3; z=-3; Mode=0; |
+| SERVER | PreChunk (0x32) | x=-3; z=-2; Mode=0; |
+| SERVER | PreChunk (0x32) | x=-3; z=-1; Mode=0; |
+| SERVER | PreChunk (0x32) | x=-3; z=0; Mode=0; |
+| SERVER | PreChunk (0x32) | x=-3; z=1; Mode=0; |
+| SERVER | PreChunk (0x32) | x=-3; z=2; Mode=0; |
+| SERVER | PreChunk (0x32) | x=4; z=-4; Mode=1; |
+| SERVER | PreChunk (0x32) | x=4; z=-3; Mode=1; |
+| SERVER | PreChunk (0x32) | x=4; z=-2; Mode=1; |
+| SERVER | PreChunk (0x32) | x=4; z=-1; Mode=1; |
+| SERVER | PreChunk (0x32) | x=4; z=0; Mode=1; |
+| SERVER | PreChunk (0x32) | x=4; z=1; Mode=1; |
+| SERVER | PreChunk (0x32) | x=4; z=2; Mode=1; |
+
 # Crouching
 ## Initial assumptions
 Going off of the wiki.vg article, crouching seems relatively straightforward. One'd assume that when an EntityAction tells the Server that the player is crouching, and then... well. There are a few trains of thought to follow along here. Lets go through each of them as I did too.
