@@ -15,6 +15,8 @@ A block without further notes is assumed to be:
 Entries marked with `❓` currently have an unknown purpose, if any.
 
 # Blocks
+*Note: The name refers to the Inventory name given by a Notchian Beta 1.7.3 Client.*
+*Note #2: The texture refers to the name of the associated Block in a modern version of Minecraft, since that's more useful than simply repeating the name.*
 
 | ID     | Name               | Appearance              | Solid | Notes                                                            | P   | W   |
 | ------ | ------------------ | ----------------------- | ----- | ---------------------------------------------------------------- | --- | --- |
@@ -277,9 +279,9 @@ Entries marked with `❓` currently have an unknown purpose, if any.
 | 72:1   | "                  | "                       |       | pressure plate, pressed down                                     |     | ❌   |
 | 72:2+  | "                  | "                       |       | pressure plate                                                   | ❌   | ❌   |
 | 73     | Redstone Ore       | Redstone Ore            | ✅     |                                                                  | ❌   |     |
-| 74     | Redstone Ore       | Redstone Ore (Lit)      | ✅     |                                                                  | ❌   |     |
+| 74     | "                  | Redstone Ore (Lit)      | ✅     |                                                                  | ❌   |     |
 | 75:0+  | Redstone Torch     | Redstone Torch          |       | Same as 50:0-50:15 but Redstone Torch                            |     | ❌   |
-| 76:0+  | Redstone Torch     | Redstone Torch (Lit)    |       | Same as 50:0-50:15 but Redstone Torch                            |     | ❌   |
+| 76:0+  | "                  | Redstone Torch (Lit)    |       | Same as 50:0-50:15 but Redstone Torch                            |     | ❌   |
 | 77:0   | Button             | Stone Button            |       | centered hitbox                                                  | ❌   | ❌   |
 | 77:1   | "                  | "                       |       | interactable, +X                                                 |     | ❌   |
 | 77:2   | "                  | "                       |       | interactable, -X                                                 |     | ❌   |
@@ -356,4 +358,5 @@ Entries marked with `❓` currently have an unknown purpose, if any.
 | 96:8+  | "                  | (Repeated)              | ✅     | Repeats 96:0-96:7                                                | ❓   | ❌   |
 
 ## Style Guide
-The sign for a direction comes **before** the direction.
+- The sign for a direction comes **before** the direction (e.g. +X, -Y)
+- If a name is repeated along a column continously, `"` is used to prevent repeated names.
