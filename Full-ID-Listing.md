@@ -230,11 +230,11 @@ Entries marked with `❓` currently have an unknown purpose, if any.
 | 64:15  | "                  | "                       |       | closed, top, -Z                                                  |     | ❌   |
 | 65:0   | Ladder             | (Invisible)(\*)         |       | interactable, -Z                                                 | ❌   | ❌   |
 | 65:1   | "                  | (Invisible)(\*)         |       | interactable, -Z                                                 | ❌   | ❌   |
-| 65:2   | "                  | Ladder                  |       | -Z                                                               |     | ❌   |
-| 65:3   | "                  | "                       |       | +Z                                                               |     | ❌   |
-| 65:4   | "                  | "                       |       | +X                                                               |     | ❌   |
-| 65:5   | "                  | "                       |       | -X                                                               |     | ❌   |
-| 65:6+  | "                  | (Invisible)(\*)         |       | interactable, -X                                                 | ❌   | ❌   |
+| 65:2   | "                  | Ladder                  | ✅     | -Z                                                               |     | ❌   |
+| 65:3   | "                  | "                       | ✅     | +Z                                                               |     | ❌   |
+| 65:4   | "                  | "                       | ✅     | +X                                                               |     | ❌   |
+| 65:5   | "                  | "                       | ✅     | -X                                                               |     | ❌   |
+| 65:6+  | "                  | (Invisible)(\*)         | ✅     | interactable, -X                                                 | ❌   | ❌   |
 | 66:0   | Rail               | Rail                    |       | Z-aligned                                                        |     | ❌   |
 | 66:1   | "                  | "                       |       | X-aligned                                                        |     | ❌   |
 | 66:2   | "                  | "                       |       | going up towards +X                                              |     | ❌   |
