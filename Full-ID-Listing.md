@@ -47,7 +47,7 @@ Entries marked with `❓` currently have an unknown purpose, if any.
 | 18:1   | "                  | Spruce Leaves           | ✅     |                                                                  |     |     |
 | 18:2   | "                  | Birch Leaves            | ✅     |                                                                  |     |     |
 | 18:3   | "                  | Oak Leaves              | ✅     | spruce-leaves colored                                            |     |     |
-| 18:4+  | "                  | (Repeats)               |       | Repeats the appeareance of 18:0-18:3                             | ❌   | ❌   |
+| 18:4+  | "                  | (Repeats)               | ✅     | Repeats the appeareance of 18:0-18:3                             | ❌   | ❌   |
 | 19     | Sponge             | Sponge                  | ✅     |                                                                  | ❌   | ❌   |
 | 20     | Glass              | Glass                   | ✅     |                                                                  |     | ❌   |
 | 21     | Lapis Lazuli Ore   | Lapis Lazuli Ore        | ✅     |                                                                  |     |     |
@@ -65,12 +65,12 @@ Entries marked with `❓` currently have an unknown purpose, if any.
 | 26:1   | "                  | "                       | ✅     | foot, +X                                                         |     | ❌   |
 | 26:2   | "                  | "                       | ✅     | foot, +Z                                                         |     | ❌   |
 | 26:3   | "                  | "                       | ✅     | foot, -X                                                         |     | ❌   |
-| 26:4+  | "                  | " (\*)                  |       | Repeats the appeareance of 26:0-26:3                             |     | ❌   |
+| 26:4+  | "                  | " (\*)                  | ✅     | Repeats the appeareance of 26:0-26:3                             |     | ❌   |
 | 26:8   | "                  | "                       | ✅     | head, -Z                                                         | ❓   | ❌   |
 | 26:9   | "                  | "                       | ✅     | head, +X                                                         | ❓   | ❌   |
 | 26:10  | "                  | "                       | ✅     | head, +Z                                                         | ❓   | ❌   |
 | 26:11  | "                  | "                       | ✅     | head, -X                                                         | ❓   | ❌   |
-| 26:12+ | "                  | " (\*)                  |       | Repeats the appeareance of 26:8-26:11                            | ❓   | ❌   |
+| 26:12+ | "                  | " (\*)                  | ✅     | Repeats the appeareance of 26:8-26:11                            | ❓   | ❌   |
 | 27:0   | Powered Rail       | Powered Rail            |       | Z-aligned                                                        |     | ❌   |
 | 27:1   | "                  | "                       |       | X-aligned                                                        |     | ❌   |
 | 27:2   | "                  | "                       |       | going up towards +X                                              |     | ❌   |
@@ -103,16 +103,16 @@ Entries marked with `❓` currently have an unknown purpose, if any.
 | 31:2   |                    | Fern                    |       | biome colored                                                    |     |     |
 | 31:3+  |                    | Grass                   |       | biome colored                                                    | ❓   | ❌   |
 | 32     |                    | Dead Bush               |       |                                                                  |     |     |
-| 33:0+  | Piston             | Piston                  |       | Same as 29:0-29:15 but Piston                                    |     | ❌   |
-| 34:0   |                    | Piston Head             |       | -Y                                                               |     | ❌   |
-| 34:1   |                    | "                       |       | +Y                                                               |     | ❌   |
-| 34:2   |                    | "                       |       | -Z                                                               |     | ❌   |
-| 34:3   |                    | "                       |       | +Z                                                               |     | ❌   |
-| 34:4   |                    | "                       |       | -X                                                               |     | ❌   |
-| 34:5   |                    | "                       |       | +X                                                               |     | ❌   |
+| 33:0+  | Piston             | Piston                  | ✅     | Same as 29:0-29:15 but Piston                                    |     | ❌   |
+| 34:0   |                    | Piston Head             | ✅     | -Y                                                               |     | ❌   |
+| 34:1   |                    | "                       | ✅     | +Y                                                               |     | ❌   |
+| 34:2   |                    | "                       | ✅     | -Z                                                               |     | ❌   |
+| 34:3   |                    | "                       | ✅     | +Z                                                               |     | ❌   |
+| 34:4   |                    | "                       | ✅     | -X                                                               |     | ❌   |
+| 34:5   |                    | "                       | ✅     | +X                                                               |     | ❌   |
 | 34:6   |                    | (Invisible)             |       | sometimes shows Piston Head (X+) hitbox                          | ❌   | ❌   |
 | 34:7   |                    | (Invisible)             |       | sometimes shows Piston Head (X+) hitbox                          | ❌   | ❌   |
-| 34:8+  |                    | Sticky Piston Head      |       | Same as 34:0-34:7 but Sticky Piston                              |     | ❌   |
+| 34:8+  |                    | Sticky Piston Head      | ✅     | Same as 34:0-34:7 but Sticky Piston                              |     | ❌   |
 | 35:0   | Wool               | White Wool              | ✅     |                                                                  |     | ❌   |
 | 35:1   | "                  | Orange Wool             | ✅     |                                                                  |     | ❌   |
 | 35:2   | "                  | Magenta Wool            | ✅     |                                                                  |     | ❌   |
