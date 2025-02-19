@@ -16,6 +16,7 @@ Entries marked with `❓` currently have an unknown purpose, if any.
 
 # Blocks
 *Note: The name refers to the Inventory name given by a Notchian Beta 1.7.3 Client.*
+
 *Note #2: The texture refers to the name of the associated Block in a modern version of Minecraft, since that's more useful than simply repeating the name.*
 
 | ID     | Name               | Appearance              | Solid | Notes                                                            | P   | W   |
