@@ -131,7 +131,7 @@ Entries marked with `❓` currently have an unknown purpose, if any.
 | 35:15  | "                  | Black Wool              | ✅     |                                                                  |     | ❌   |
 | 36     |                    | (Invisible)             |       |                                                                  | ❌   | ❌   |
 | 37     | Flower             | Dandelion               |       |                                                                  |     |     |
-| 38     | Rose               | Poppy                   |       |                                                                  |     |     |
+| 38     | Rose               | Rose                    |       |                                                                  |     |     |
 | 39     | Mushroom           | Brown Mushroom          |       |                                                                  |     |     |
 | 40     | "                  | Red Mushroom            |       |                                                                  |     |     |
 | 41     | Block of Gold      | Gold Block              | ✅     |                                                                  |     | ❌   |
