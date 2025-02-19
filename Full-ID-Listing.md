@@ -12,6 +12,8 @@ A block without further notes is assumed to be:
 - not biome colored
 - has no direction
 
+Entries marked with `❓` currently have an unknown purpose, if any.
+
 | ID     | Appearance          | Notes                                         | P   | W   |
 | ------ | ------------------- | --------------------------------------------- | --- | --- |
 | 0      | (Invisible)         | This is air.                                  | ❌   |     |
@@ -184,6 +186,94 @@ A block without further notes is assumed to be:
 | 60:0   | Farmland            | solid                                         |     | ❌   |
 | 60:1   | Wet Farmland        | solid                                         |     | ❌   |
 | 60:2+  | Wet Farmland        | solid                                         | ❌   | ❌   |
-| ...    | ...                 | ...                                           | ... | ... |
+| 61:0   | Furnace             | solid                                         | ❌   | ❌   |
+| 61:1   | "                   | solid                                         | ❌   | ❌   |
+| 61:2   | "                   | solid, Z-                                     |     | ❌   |
+| 61:3   | "                   | solid, Z+                                     |     | ❌   |
+| 61:4   | "                   | solid, X-                                     |     | ❌   |
+| 61:5   | "                   | solid, X+                                     |     | ❌   |
+| 61:6+  | "                   | solid                                         | ❌   | ❌   |
+| 62     | Furnace (Lit)       | Same as 61:0-61:15 but Lit                    |     | ❌   |
+| 63:0   | Sign                | 0° (from -Z)                                  |     | ❌   |
+| 63:1   | "                   | 11.25° (from -Z)                              |     | ❌   |
+| 63:2   | "                   | 22.5° (from -Z)                               |     | ❌   |
+| 63:3   | "                   | 33.75° (from -Z)                              |     | ❌   |
+| 63:4   | "                   | 0° (from +X)                                  |     | ❌   |
+| 63:5   | "                   | 11.25° (from +X)                              |     | ❌   |
+| 63:6   | "                   | 22.5° (from +X)                               |     | ❌   |
+| 63:7   | "                   | 33.75° (from +X)                              |     | ❌   |
+| 63:8   | "                   | 0° (from +Z)                                  |     | ❌   |
+| 63:9   | "                   | 11.25° (from +Z)                              |     | ❌   |
+| 63:10  | "                   | 22.5° (from +Z)                               |     | ❌   |
+| 63:11  | "                   | 33.75° (from +Z)                              |     | ❌   |
+| 63:12  | "                   | 0° (from -X)                                  |     | ❌   |
+| 63:13  | "                   | 11.25° (from -X)                              |     | ❌   |
+| 63:14  | "                   | 22.5° (from -X)                               |     | ❌   |
+| 63:15  | "                   | 33.75° (from -X)                              |     | ❌   |
+| 64:0   | Wooden Door         | solid, open, bottom, -X                       |     | ❌   |
+| 64:1   | "                   | solid, open, bottom, +Z                       |     | ❌   |
+| 64:2   | "                   | solid, open, bottom, +X                       |     | ❌   |
+| 64:3   | "                   | solid, open, bottom, -Z                       |     | ❌   |
+| 64:4   | "                   | solid, closed, bottom, -X                     |     | ❌   |
+| 64:5   | "                   | solid, closed, bottom, +Z                     |     | ❌   |
+| 64:6   | "                   | solid, closed, bottom, +X                     |     | ❌   |
+| 64:7   | "                   | solid, closed, bottom, -Z                     |     | ❌   |
+| 64:8   | "                   | solid, open, top, -X                          |     | ❌   |
+| 64:9   | "                   | solid, open, top, +Z                          |     | ❌   |
+| 64:10  | "                   | solid, open, top, +X                          |     | ❌   |
+| 64:11  | "                   | solid, open, top, -Z                          |     | ❌   |
+| 64:12  | "                   | solid, closed, top, -X                        |     | ❌   |
+| 64:13  | "                   | solid, closed, top, +Z                        |     | ❌   |
+| 64:14  | "                   | solid, closed, top, +X                        |     | ❌   |
+| 64:15  | "                   | solid, closed, top, -Z                        |     | ❌   |
+| 65:0   | (Invisible)(\*)     | interactable, -Z                              | ❌   | ❌   |
+| 65:1   | (Invisible)(\*)     | interactable, -Z                              | ❌   | ❌   |
+| 65:2   | Ladder              | -Z                                            |     | ❌   |
+| 65:3   | "                   | +Z                                            |     | ❌   |
+| 65:4   | "                   | +X                                            |     | ❌   |
+| 65:5   | "                   | -X                                            |     | ❌   |
+| 65:6+  | (Invisible)(\*)     | interactable, -X                              | ❌   | ❌   |
+| 66:0   | Rail                | Z-aligned                                     |     | ❌   |
+| 66:1   | "                   | X-aligned                                     |     | ❌   |
+| 66:2   | "                   | going up towards +X                           |     | ❌   |
+| 66:3   | "                   | going up towards -X                           |     | ❌   |
+| 66:4   | "                   | going up towards -Z                           |     | ❌   |
+| 66:5   | "                   | going up towards +Z                           |     | ❌   |
+| 66:6   | "                   | Z-aligned                                     | ❓   | ❌   |
+| 66:7   | "                   | X-aligned                                     | ❓   | ❌   |
+| 66:8   | Rail Turn           | +X to +Z                                      |     | ❌   |
+| 66:9   | "                   | -X to +Z                                      |     | ❌   |
+| 66:10  | "                   | -X to -Z                                      |     | ❌   |
+| 66:11  | "                   | -X to -Z                                      |     | ❌   |
+| 66:12+ | "                   | +X to +Z                                      | ❓   | ❌   |
+| 67:0   | Stone Stairs        | solid, -X                                     |     | ❌   |
+| 67:1   | "                   | solid, +X                                     |     | ❌   |
+| 67:2   | "                   | solid, -Z                                     |     | ❌   |
+| 67:3   | "                   | solid, +Z                                     |     | ❌   |
+| 67:4+  | (Invisible)         |                                               | ❌   | ❌   |
+| 68:0   | Sign (Wall)         | +Z, hitbox is full block                      | ❌   | ❌   |
+| 68:1   | "                   | +Z, hitbox is full block                      | ❌   | ❌   |
+| 68:2   | "                   | -Z                                            |     | ❌   |
+| 68:3   | "                   | +Z                                            |     | ❌   |
+| 68:4   | "                   | -X                                            |     | ❌   |
+| 68:5   | "                   | +X                                            |     | ❌   |
+| 68:6+  | "                   | +Z, hitbox is full block                      | ❌   | ❌   |
+| 69:0   | Lever (\*)          | (unintended)                                  | ❌   | ❌   |
+| 69:1   | "                   | -X                                            |     | ❌   |
+| 69:2   | "                   | +X                                            |     | ❌   |
+| 69:3   | "                   | -Z                                            |     | ❌   |
+| 69:4   | "                   | +Z                                            |     | ❌   |
+| 69:5   | "                   | +Y, Z-aligned                                 |     | ❌   |
+| 69:6   | "                   | +Y, X-aligned                                 |     | ❌   |
+| 69:7   | "(\*)               | (unintended)                                  | ❌   | ❌   |
+| 69:8+  | " (*)               | Same as 69:0-69:7                             | ❓   | ❌   |
+| 70:0   | Wooden Planks       | pressure plate                                |     | ❌   |
+| 70:1   | "                   | pressure plate, pressed down                  |     | ❌   |
+| 70:2+  | "                   | pressure plate                                | ❌   | ❌   |
+| 71:0+  | Iron Door           | Same as 64:0-64:15 but Iron Door              |     | ❌   |
+| 72:0   | Wooden Planks       | pressure plate                                |     | ❌   |
+| 72:1   | "                   | pressure plate, pressed down                  |     | ❌   |
+| 72:2+  | "                   | pressure plate                                | ❌   | ❌   |
+
 ## Style Guide
 The sign for a direction comes **before** the direction.
