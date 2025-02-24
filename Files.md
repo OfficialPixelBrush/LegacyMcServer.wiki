@@ -7,14 +7,16 @@ Interesting of note is that a players inventory is not saved onto disk in the sa
 A way to convert between these differences is with the following code taken from [PixNBT](https://github.com/OfficialPixelBrush/pixnbt).
 ```cpp
 int8_t NbtConvertToSlot(int8_t slot) {
-    // shift to hotbar
-    if (slot >= 36) {
+    // Hotbar slots in NBT
+    if (slot >= 36 && slot <= 44) {
         return slot - 36;
     }
-    // shift to rest(?)
-    if (slot <= 8) {
-        return slot + 35;
+    // Hotbar slots in GUI
+    if (slot >= 0 && slot <= 8) {
+        return slot + 36;
     }
+    // Preserve main inventory slots (9-35)
+    return slot;
 }
 ```
 
