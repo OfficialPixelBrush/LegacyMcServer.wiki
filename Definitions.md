@@ -52,3 +52,6 @@ for x in range(CHUNK_WIDTH):
         for y in range(CHUNK_HEIGHT):
             (x,y,z coordinate inside the chunk)
 ```
+# Place hierarchy
+The hierarchy dictating how the Server is constructed works as follows.
+Server -> World -> Dimension -> Chunk -> Block
