@@ -83,7 +83,9 @@ After all the login stuff that's well documented by various sources. What does a
 | SERVER | EntityEquipment (0x05) | EID=6; Slot=3; Item=-1; Damage=0; |
 | SERVER | EntityEquipment (0x05) | EID=6; Slot=4; Item=-1; Damage=0; |
 
-It's interesting that the held item is sent twice, despite already being sent with NamedEntitySpawn.
+It's interesting that the held item is sent twice, despite already being sent with `NamedEntitySpawn`.
+
+*Note: It turns out the`EntityEquipment` that is sent to convey the currently held item is vital to preventing a visual issue where the sky inverts. This seems to be caused by the player holding an invisible item if `EntityEquipment` is not supplied. This only seems to occur when the player is holding nothing though. Either way, the damage value is need for some blocks, such as the different kinds of saplings or wool, so its probably not a bad idea to send regardless.*
 
 ## A new client shows up on the existing client
 | -      | -                       | **Start of Packet #174** [Size: 4856]                                                                   |
@@ -127,9 +129,9 @@ It appears that PreChunks are sent all at once, unlike chunks, which are sent on
 
 # Crouching
 ## Initial assumptions
-Going off of the wiki.vg article, crouching seems relatively straightforward. One'd assume that when an EntityAction tells the Server that the player is crouching, and then... well. There are a few trains of thought to follow along here. Lets go through each of them as I did too.
-## Assumption #1: Send back an EntityAction
-Since EntityAction already comes with the entity it's relevant for, surely forwarding it to the other clients is the answer here. Right? Nope. Turns out the Client can't handle EntityAction packets and disconnects if it receives one.
+Going off of the wiki.vg article, crouching seems relatively straightforward. One'd assume that when an `EntityAction` tells the Server that the player is crouching, and then... well. There are a few trains of thought to follow along here. Lets go through each of them as I did too.
+## Assumption #1: Send back an `EntityAction`
+Since `EntityAction` already comes with the entity it's relevant for, surely forwarding it to the other clients is the answer here. Right? Nope. Turns out the Client can't handle `EntityAction` packets and disconnects if it receives one.
 
 ## Assumption #2: Send an Animation Packet
 The next obvious choice. The wiki.vg page seems to explicitly mention animations 104 and 105 for crouching and uncrouching respectively. However, unfortunately, the client seems to not do anything with these values.
@@ -147,14 +149,16 @@ Using Wireshark captured two players on a small Server just spamming crouch. I t
 | SERVER | EntityMetadata (0x28) | EID=6; Byte=2;                                                                             |
 
 ## Observations
-The Server sends an EntityMetadata Packet. I thought those were only for mobs or similar. Turns out that this packet is also for transmitting the current status of players.
+The Server sends an `EntityMetadata` Packet. I thought those were only for mobs or similar. Turns out that this packet is also for transmitting the current status of players.
 
 Additionally, it turns out the sent Byte acts as a Bitmask, as per this table.
+
 | Bit | Responsibility |
 | --- | -------------- |
 | 0   | Crouching      |
 | 1   | On Fire        |
 | 2   | Sitting        |
+
 All Bits after the first 3 seem to not be used for anything.
 
 # Block placing
@@ -172,7 +176,8 @@ All Bits after the first 3 seem to not be used for anything.
 | SERVER | SetSlot (0x67)            | Window=0; Slot=36; [36] Item=17; Amount=1; Damage=0; |                                                                                               |
 | SERVER | BlockChange (0x35)        | x=16; y=70; z=-12; Type=2; Meta=0;                   | First the block that was aimed at is changed, even if this isn't the affected block position. |
 | SERVER | EntityRelativeMove (0x1F) | EID=7; dX=0; dY=0; dZ=0;                             |                                                                                               |
-| SERVER | BlockChange (0x35)        | x=16; y=71; z=-12; Type=0; Meta=0;                   | Only after does the server send the newly added block.                                        |
+| SERVER | BlockChange (0x35)        | x=16; y=71; z=-12; Type=0; Meta=0;                   | Only after does the server send the newly added block.                                  |
+
 I recall placing an oak log, weird that it registered that as me placing air-?
 
 # Block breaking
@@ -205,4 +210,4 @@ I recall placing an oak log, weird that it registered that as me placing air-?
 | SERVER | EntityRelativeMove (0x1F) | EID=6; dX=0; dY=253; dZ=0; |
 
 ## Observations
-It appears that the pickup spawn is also done in "Entity Space", as dividing it by 32 (or bit shifting right by 5), gives us the position (20.25, 71.1875, -10.53125) which is very close to the broken block (20,71,-11).
+It appears that the pickup spawn is also done in [Entity Space](https://github.com/OfficialPixelBrush/BetrockServer/wiki/Definitions#entity-space), as dividing it by 32 (or bit shifting right by 5), gives us the position (20.25, 71.1875, -10.53125) which is very close to the broken block (20,71,-11).
