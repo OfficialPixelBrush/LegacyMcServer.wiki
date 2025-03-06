@@ -10,6 +10,7 @@ Inside the [scripts/terrain/](https://github.com/OfficialPixelBrush/BetrockServe
 * [worley.lua (self-written worley-noise based generator)](https://github.com/OfficialPixelBrush/BetrockServer/blob/main/src/scripts/terrain/worley.lua)
 * [mica.lua (based on worley.lua)](https://github.com/OfficialPixelBrush/BetrockServer/blob/main/src/scripts/terrain/mica.lua)
 * [cliffs.lua (based on worley.lua)](https://github.com/OfficialPixelBrush/BetrockServer/blob/main/src/scripts/terrain/cliffs.lua)
+* [stress.lua](https://github.com/OfficialPixelBrush/BetrockServer/blob/main/src/scripts/terrain/stress.lua)
 
 By default, a player will spawn over the highest sky-visible block above (0,0,0).
 # Functions
@@ -21,4 +22,5 @@ BetrockServer exposes the following functions to use with World Generation.
 | spatialPrng(x,y,z)                            | Generates a random number based on the seed and the given coordinate.                                                                  |
 | getNoiseWorley(x,y,z,threshold,scaleX,scaleY,scaleZ) | Generates Worley noise for the given coordinate, with a few additional parameters. (Recommended Values: 60, 0.1)                       |
 | getNoisePerlin2D(x,y,octaves) | Generates 2D Perlin noise for the given coordinates, with a few additional parameters. (4 Octaves looks quite good.)                       |
+| getNoisePerlin3D(x,y,z,octaves) | Generates 3D Perlin noise for the given coordinates, with a few additional parameters.                       |
 | getNaturalGrass(x,y,z, blocksSinceSkyVisible) | Provides an easy way to generate a natural looking top-layer of grass by checking how many blocks it's been since the sky was visible. |
