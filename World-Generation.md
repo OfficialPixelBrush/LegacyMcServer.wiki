@@ -1,9 +1,6 @@
 As of 0.1.7, all Terrain Generation is completely Lua driven, allowing for fully customizable world generation.
 
 # Getting Started
-## Preliminary Info
-By default, a player will spawn over the highest sky-visible block above (0,0,0).
-
 ## GenerateChunk
 The one function any world generation script MUST provide is `GenerateChunk(cx,cz)`. Through this you can access the requested Chunks' position.
 
